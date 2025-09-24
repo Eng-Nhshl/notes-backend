@@ -1,6 +1,3 @@
-# Notes App Backend - Technical Presentation
-
-## Title Slide
 **Full Stack Notes Application Backend**
 *Modern RESTful API Development*
 
