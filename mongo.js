@@ -9,7 +9,7 @@ const password = process.argv[2]
 
 const url = `mongodb+srv://engnhshl:${password}@cluster0.jskpu8e.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0`
 
-mongoose.set(`strictQuery`, false)
+mongoose.set('strictQuery', false)
 
 mongoose.connect(url)
 
@@ -20,10 +20,10 @@ const noteSchema = new mongoose.Schema({
 
 const Note = mongoose.model('Note', noteSchema)
 
-const note = new Note({
-  content: 'HTML is easy',
-  important: true
-})
+// const note = new Note({
+//   content: 'HTML is easy',
+//   important: true
+// })
 
 
 // note.save().then(result => {
