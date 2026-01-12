@@ -1,0 +1,7 @@
+PUT http://localhost:3001/api/notes/6962acfb6a9ba0f1c265cb6e
+Content-Type: application/json
+
+{
+  "content": "HTML is easy to learn",
+  "important": true
+}

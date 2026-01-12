@@ -1,0 +1,4 @@
+GET http://localhost:3001/api/notes
+
+###
+GET http://localhost:3001/api/notes/67c2ee98bfd7e820dd7cd659

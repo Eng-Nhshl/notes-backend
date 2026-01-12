@@ -2,6 +2,16 @@ POST http://localhost:3001/api/notes
 Content-Type: application/json
 
 {
-  "content": "Rest is one of the best methods for handling urls",
+  "content": "VS code rest client is pretty handy tool",
   "important": true
 }
+
+###
+POST http://localhost:3001/api/notes
+Content-Type: application/json
+
+{
+  "content": "Don't forget to set the correct content type!",
+  "important": true
+}
+
