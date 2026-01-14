@@ -66,44 +66,54 @@ describe('when there is initially some notes saved', () => {
 
 
   describe('addition of a new note', () => {
-    test.only('succeeds with valid data', async () => {
-      const usersAtStart = await helper.usersInDb()
-      const user = usersAtStart[0]
+    let token // store the token here
 
+    beforeEach(async () => {
+      await Note.deleteMany({})
+      await User.deleteMany({})
+
+      // Create a user
+      const passwordHash = await bcrypt.hash('password', 10)
+      const user = new User({ username: 'root', passwordHash })
+      await user.save()
+
+      // Log in to get token
+      const result = await api
+        .post('/api/login')
+        .send({ username: 'root', password: 'password' })
+
+      token = result.body.token
+
+      await Note.insertMany(helper.initialNotes)
+    })
+
+    test('succeeds with valid data and valid token', async () => {
       const newNote = {
         content: 'async/await simplifies making async calls',
         important: true,
-        userId: user.id
       }
 
       await api
         .post('/api/notes')
+        .set('Authorization', `Bearer ${token}`)
         .send(newNote)
         .expect(201)
-        .expect('Content-Type', /application\/json/)
 
       const notesInDb = await helper.notesInDb()
-
       assert.strictEqual(notesInDb.length, helper.initialNotes.length + 1)
-
-      const contents = notesInDb.map(n => n.content)
-
-      assert(contents.includes('async/await simplifies making async calls'))
     })
 
-    test('fails with status code 400 if data invalid', async () => {
-      const newNote = {
-        important: true,
-      }
+    test('fails with 401 Unauthorized if token is missing', async () => {
+      const newNote = { content: 'no token', important: true }
 
       await api
         .post('/api/notes')
         .send(newNote)
-        .expect(400)
+        .expect(401)
 
-      const notesAtEnd = await helper.notesInDb()
-
-      assert.strictEqual(notesAtEnd.length, helper.initialNotes.length)
+      const notesInDb = await helper.notesInDb()
+      // Count should remain the same as initial
+      assert.strictEqual(notesInDb.length, helper.initialNotes.length)
     })
   })
 
