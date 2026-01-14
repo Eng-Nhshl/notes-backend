@@ -4,7 +4,7 @@ Content-Type: application/json
 {
   "username": "mluukkai",
   "name": "Matti Luukkainen",
-  "password": "salsinen"
+  "password": "salainen"
 }
 
 ###
@@ -14,5 +14,5 @@ Content-Type: application/json
 {
   "username": "root",
   "name": "Superuser",
-  "password": "salsinen"
+  "password": "salainen"
 }
